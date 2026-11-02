@@ -112,7 +112,6 @@ private fun debugQuoteChar(ch: Char): String {
             '\r' -> "\\r"
             '\\' -> "\\\\"
             '\'' -> "\\'"
-            '"' -> "\\\""
             else ->
                 if (ch.code < 0x20 || ch.code == 0x7f) {
                     "\\u{${ch.code.toString(16)}}"

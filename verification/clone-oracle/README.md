@@ -50,3 +50,34 @@ Evidence is in build/rust-kotlin-clone/static-baseline-comparison.json.
 Dependency pins are unchanged. Other platforms and downstream builds were
 not rerun. The initial four test methods failed compilation solely because
 the five public clone APIs were absent.
+
+## ASCII diagnostic quoting repair
+
+A fresh error.rs translation in build/rust-kotlin-error-quotes/ErrorReview.kt
+preserves QuotedChar but its Rust debug-formatting delegation still needs
+Kotlin adaptation. Direct comparison with upstream QuotedChar and actual
+Rust parse errors confirmed a library error: Kotlin escaped double quotes
+inside a single-quoted character diagnostic, while Rust prints the quote
+without that extra backslash. Removing only that branch restores this case.
+No parser acceptance rule, ordering rule, public type or dependency changes.
+
+Two new commonTest methods failed before repair. They verify double quotes
+at the major/minor/patch parsing and after-component positions, the expected
+comma diagnostic, and the existing NUL/tab/newline/carriage-return/backslash/
+apostrophe/BEL/DEL escapes. Two added actual Rust tests provide the same
+fixtures (six total oracle tests). This is a manual library formatter repair;
+no generator fix is claimed.
+
+Broader Unicode diagnostic formatting remains outside this patch. ErrorKind
+still stores Kotlin UTF-16 Char, and the existing quoting code lacks Rust's
+complete Unicode debug-printability tables. Supplementary scalar diagnostics
+and non-ASCII printability are not claimed fixed; they need exact shared
+support and full-scalar representation rather than guessed escaping.
+
+Quote-repair validation: 41 JVM tests, 41 macOS ARM64 tests, six actual Rust
+oracle tests and Detekt passed. Global ktlint retains 47 existing commonMain
+findings; commonTest has zero. No finding points to a changed Error.kt line;
+static-baseline-comparison.json in build/rust-kotlin-error-quotes records the
+comparison against 621a5bb. Removing the incorrect quote arm also removed two
+previous formatting findings; no checks were suppressed. Pins unchanged.
+Other platforms/downstream builds and broader Unicode errors are unverified.

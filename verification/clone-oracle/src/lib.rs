@@ -49,3 +49,36 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod error_quote_tests {
+    use semver::{Version, Comparator, VersionReq};
+
+    #[test]
+    fn ascii_diagnostic_quote_contract() {
+        let fixtures = [
+            ('\0', r"'\0'"), ('\t', r"'\t'"), ('\n', r"'\n'"), ('\r', r"'\r'"),
+            ('\\', r"'\\'"), ('\'', r"'\''"), ('"', r#"'"'"#),
+            ('\u{7}', r"'\u{7}'"), ('\u{7f}', r"'\u{7f}'"),
+        ];
+        for (ch, quoted) in fixtures {
+            let expected = format!("unexpected character {quoted} while parsing major version number");
+            assert_eq!(Version::parse(&ch.to_string()).unwrap_err().to_string(), expected);
+            assert_eq!(Comparator::parse(&ch.to_string()).unwrap_err().to_string(), expected);
+        }
+    }
+
+    #[test]
+    fn double_quote_in_each_diagnostic_position() {
+        for (text, expected) in [
+            ("\"", r#"unexpected character '"' while parsing major version number"#),
+            ("1\"", r#"unexpected character '"' after major version number"#),
+            ("1.\"", r#"unexpected character '"' while parsing minor version number"#),
+            ("1.2.\"", r#"unexpected character '"' while parsing patch version number"#),
+            ("1.2.3\"", r#"unexpected character '"' after patch version number"#),
+        ] {
+            assert_eq!(Version::parse(text).unwrap_err().to_string(), expected);
+        }
+        assert_eq!(VersionReq::parse("1.2.3\"").unwrap_err().to_string(), r#"expected comma after patch version number, found '"'"#);
+    }
+}
