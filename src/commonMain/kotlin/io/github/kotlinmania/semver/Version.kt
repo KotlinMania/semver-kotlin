@@ -31,6 +31,9 @@ data class Version(
     val build: BuildMetadata = BuildMetadata.EMPTY,
 ) : Comparable<Version>,
     Serialize {
+    /** Clone this version, including its pre-release and build identifiers. */
+    fun clone(): Version = copy(pre = pre.clone(), build = build.clone())
+
     override fun compareTo(other: Version): Int = compareVersion(this, other)
 
     override fun toString(): String = displayVersion(this)

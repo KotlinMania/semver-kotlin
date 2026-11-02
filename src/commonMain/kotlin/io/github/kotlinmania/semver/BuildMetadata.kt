@@ -16,6 +16,9 @@ class BuildMetadata internal constructor(
     override fun subSequence(startIndex: Int, endIndex: Int): CharSequence =
         asStr().subSequence(startIndex, endIndex)
 
+    /** Clone this build metadata identifier. */
+    fun clone(): BuildMetadata = BuildMetadata(identifier.clone())
+
     fun len(): Int = length
 
     fun asStr(): String = identifier.asStr()

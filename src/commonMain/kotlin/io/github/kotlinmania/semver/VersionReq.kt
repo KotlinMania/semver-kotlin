@@ -20,6 +20,9 @@ data class VersionReq(
 ) : Serialize {
     constructor() : this(starComparators())
 
+    /** Clone this requirement with an independent comparator list. */
+    fun clone(): VersionReq = VersionReq(comparators.map { it.clone() })
+
     fun matches(version: Version): Boolean = matchesReq(this, version)
 
     override fun toString(): String = displayVersionReq(this)

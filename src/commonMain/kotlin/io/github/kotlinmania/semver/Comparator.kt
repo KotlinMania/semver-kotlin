@@ -17,6 +17,9 @@ data class Comparator(
     val patch: ULong?,
     val pre: Prerelease = Prerelease.EMPTY,
 ) : Serialize {
+    /** Clone this comparator and its pre-release identifier. */
+    fun clone(): Comparator = copy(pre = pre.clone())
+
     fun matches(version: Version): Boolean = matchesComparator(this, version)
 
     override fun toString(): String = displayComparator(this)

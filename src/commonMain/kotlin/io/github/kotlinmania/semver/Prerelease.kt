@@ -16,6 +16,9 @@ class Prerelease internal constructor(
     override fun subSequence(startIndex: Int, endIndex: Int): CharSequence =
         asStr().subSequence(startIndex, endIndex)
 
+    /** Clone this pre-release identifier. */
+    fun clone(): Prerelease = Prerelease(identifier.clone())
+
     fun len(): Int = length
 
     fun asStr(): String = identifier.asStr()
