@@ -31,7 +31,7 @@ class BuildMetadata internal constructor(
     override fun compareTo(other: BuildMetadata): Int = compareBuildMetadata(this, other)
 
     override fun equals(other: Any?): Boolean =
-        this === other || other is BuildMetadata && identifier == other.identifier
+        this === other || (other is BuildMetadata && identifier == other.identifier)
 
     override fun hashCode(): Int = identifier.hashCode()
 

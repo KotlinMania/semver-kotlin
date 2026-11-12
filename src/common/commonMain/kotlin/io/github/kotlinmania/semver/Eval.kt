@@ -12,6 +12,9 @@ internal fun matchesReq(req: VersionReq, ver: Version): Boolean {
         return true
     }
 
+    // If a version has a prerelease tag (for example, 1.2.3-alpha.3) then it
+    // will only be allowed to satisfy req if at least one comparator with the
+    // same major.minor.patch also has a prerelease tag.
     for (cmp in req.comparators) {
         if (preIsCompatible(cmp, ver)) {
             return true

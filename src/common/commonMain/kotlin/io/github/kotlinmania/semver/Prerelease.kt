@@ -31,7 +31,7 @@ class Prerelease internal constructor(
     override fun compareTo(other: Prerelease): Int = comparePrerelease(this, other)
 
     override fun equals(other: Any?): Boolean =
-        this === other || other is Prerelease && identifier == other.identifier
+        this === other || (other is Prerelease && identifier == other.identifier)
 
     override fun hashCode(): Int = identifier.hashCode()
 

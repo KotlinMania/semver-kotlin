@@ -38,7 +38,7 @@ internal class Identifier private constructor(
     fun eq(rhs: Identifier): Boolean = value == rhs.value
 
     override fun equals(other: Any?): Boolean =
-        this === other || other is Identifier && value == other.value
+        this === other || (other is Identifier && value == other.value)
 
     override fun hashCode(): Int = value.hashCode()
 }

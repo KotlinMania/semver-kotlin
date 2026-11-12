@@ -1,4 +1,4 @@
-// port-lint: source tests/test_version.rs
+// port-lint: tests tests/test_version.rs
 package io.github.kotlinmania.semver
 
 import kotlin.test.Test
@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 class VersionTest {
     @Test
-    fun parse() {
+    fun testParse() {
         assertToString(versionErr(""), "empty string, expected a semver version")
         assertToString(versionErr("  "), "unexpected character ' ' while parsing major version number")
         assertToString(versionErr("1"), "unexpected end of input while parsing major version number")
@@ -54,6 +54,7 @@ class VersionTest {
             Version(0uL, 4uL, 0uL, prerelease("beta.1"), buildMetadata("0851523")),
             version("0.4.0-beta.1+0851523"),
         )
+        // for https://nodejs.org/dist/index.json, where some older npm versions are "1.1.0-beta-10"
         assertEquals(
             Version(1uL, 1uL, 0uL, prerelease("beta-10"), BuildMetadata.EMPTY),
             version("1.1.0-beta-10"),
@@ -61,7 +62,7 @@ class VersionTest {
     }
 
     @Test
-    fun eq() {
+    fun testEq() {
         assertEquals(version("1.2.3"), version("1.2.3"))
         assertEquals(version("1.2.3-alpha1"), version("1.2.3-alpha1"))
         assertEquals(version("1.2.3+build.42"), version("1.2.3+build.42"))
@@ -69,7 +70,7 @@ class VersionTest {
     }
 
     @Test
-    fun ne() {
+    fun testNe() {
         assertFalse(version("0.0.0") == version("0.0.1"))
         assertFalse(version("0.0.0") == version("0.1.0"))
         assertFalse(version("0.0.0") == version("1.0.0"))
@@ -78,7 +79,7 @@ class VersionTest {
     }
 
     @Test
-    fun display() {
+    fun testDisplay() {
         assertToString(version("1.2.3"), "1.2.3")
         assertToString(version("1.2.3-alpha1"), "1.2.3-alpha1")
         assertToString(version("1.2.3+build.42"), "1.2.3+build.42")
@@ -86,7 +87,7 @@ class VersionTest {
     }
 
     @Test
-    fun ordering() {
+    fun testLt() {
         assertTrue(version("0.0.0") < version("1.2.3-alpha2"))
         assertTrue(version("1.0.0") < version("1.2.3-alpha2"))
         assertTrue(version("1.2.0") < version("1.2.3-alpha2"))
@@ -94,7 +95,20 @@ class VersionTest {
         assertTrue(version("1.2.3-alpha1") < version("1.2.3-alpha2"))
         assertFalse(version("1.2.3-alpha2") < version("1.2.3-alpha2"))
         assertTrue(version("1.2.3+23") < version("1.2.3+42"))
+    }
 
+    @Test
+    fun testLe() {
+        assertTrue(version("0.0.0") <= version("1.2.3-alpha2"))
+        assertTrue(version("1.0.0") <= version("1.2.3-alpha2"))
+        assertTrue(version("1.2.0") <= version("1.2.3-alpha2"))
+        assertTrue(version("1.2.3-alpha1") <= version("1.2.3-alpha2"))
+        assertTrue(version("1.2.3-alpha2") <= version("1.2.3-alpha2"))
+        assertTrue(version("1.2.3+23") <= version("1.2.3+42"))
+    }
+
+    @Test
+    fun testGt() {
         assertTrue(version("1.2.3-alpha2") > version("0.0.0"))
         assertTrue(version("1.2.3-alpha2") > version("1.0.0"))
         assertTrue(version("1.2.3-alpha2") > version("1.2.0"))
@@ -105,17 +119,7 @@ class VersionTest {
     }
 
     @Test
-    fun le() {
-        assertTrue(version("0.0.0") <= version("1.2.3-alpha2"))
-        assertTrue(version("1.0.0") <= version("1.2.3-alpha2"))
-        assertTrue(version("1.2.0") <= version("1.2.3-alpha2"))
-        assertTrue(version("1.2.3-alpha1") <= version("1.2.3-alpha2"))
-        assertTrue(version("1.2.3-alpha2") <= version("1.2.3-alpha2"))
-        assertTrue(version("1.2.3+23") <= version("1.2.3+42"))
-    }
-
-    @Test
-    fun ge() {
+    fun testGe() {
         assertTrue(version("1.2.3-alpha2") >= version("0.0.0"))
         assertTrue(version("1.2.3-alpha2") >= version("1.0.0"))
         assertTrue(version("1.2.3-alpha2") >= version("1.2.0"))
@@ -124,11 +128,8 @@ class VersionTest {
         assertFalse(version("1.2.3+23") >= version("1.2.3+42"))
     }
 
-    // test_align: Rust format alignment (format!("{:20}", version)) relies on
-    // std::fmt::Formatter width/fill/align, which has no Kotlin common equivalent.
-
     @Test
-    fun specOrder() {
+    fun testSpecOrder() {
         val versions =
             listOf(
                 "1.0.0-alpha",
@@ -146,4 +147,6 @@ class VersionTest {
             assertTrue(a < b, "nope $a < $b")
         }
     }
+
+    // The three alignment assertions require missing formatter-aware production display support.
 }

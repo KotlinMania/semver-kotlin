@@ -1,4 +1,3 @@
-// port-lint: source tests/util/mod.rs
 package io.github.kotlinmania.semver
 
 import kotlin.test.assertEquals

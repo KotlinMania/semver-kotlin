@@ -34,9 +34,18 @@ internal fun cmp(lhs: Prerelease, rhs: Prerelease): Int {
                 left.allAsciiDigits() && right.allAsciiDigits() -> {
                     left.length.compareTo(right.length).thenCompare(left.compareTo(right))
                 }
-                left.allAsciiDigits() -> -1
-                right.allAsciiDigits() -> 1
-                else -> left.compareTo(right)
+
+                left.allAsciiDigits() -> {
+                    -1
+                }
+
+                right.allAsciiDigits() -> {
+                    1
+                }
+
+                else -> {
+                    left.compareTo(right)
+                }
             }
         if (ordering != 0) {
             return ordering
@@ -69,9 +78,18 @@ internal fun cmp(lhs: BuildMetadata, rhs: BuildMetadata): Int {
                         .thenCompare(leftValue.compareTo(rightValue))
                         .thenCompare(left.length.compareTo(right.length))
                 }
-                left.allAsciiDigits() -> -1
-                right.allAsciiDigits() -> 1
-                else -> left.compareTo(right)
+
+                left.allAsciiDigits() -> {
+                    -1
+                }
+
+                right.allAsciiDigits() -> {
+                    1
+                }
+
+                else -> {
+                    left.compareTo(right)
+                }
             }
         if (ordering != 0) {
             return ordering

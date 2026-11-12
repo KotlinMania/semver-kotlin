@@ -1,21 +1,14 @@
-#if canImport(Testing)
 import Testing
-import Template
+import Semver
 
-@Suite("Template Swift Export Tests")
-struct TemplateExportTests {
-    @Test("Template swift module imported cleanly")
-    func testSwiftModuleLoads() throws {
-        #expect(Bool(true), "Template swift module imported cleanly")
+@Suite("Semver Requirement Export Tests")
+struct SemverRequirementExportTests {
+    @Test("Default requirement matches stable versions and displays a wildcard")
+    func wildcardRequirement() {
+        let requirement = VersionReq()
+        let version = Version.Companion.shared.new(major: 7, minor: 8, patch: 9)
+        #expect(requirement.comparators.isEmpty)
+        #expect(requirement.toString() == "*")
+        #expect(requirement.matches(version: version))
     }
 }
-#elseif canImport(XCTest)
-import XCTest
-import Template
-
-final class TemplateExportTests: XCTestCase {
-    func testSwiftModuleLoads() throws {
-        XCTAssertTrue(true, "Template swift module imported cleanly")
-    }
-}
-#endif

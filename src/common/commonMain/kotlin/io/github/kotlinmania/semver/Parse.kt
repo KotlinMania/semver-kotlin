@@ -248,9 +248,11 @@ private fun identifier(input: String, pos: Position): TextResult<String> {
                 segmentLen += 1
                 segmentHasNondigit = true
             }
+
             in '0'..'9' -> {
                 segmentLen += 1
             }
+
             else -> {
                 if (segmentLen == 0) {
                     if (accumulatedLen == 0 && boundary != '.') {

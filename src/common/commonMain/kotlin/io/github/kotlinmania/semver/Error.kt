@@ -60,26 +60,53 @@ internal fun errorDisplay(kind: ErrorKind): String = fmt(Error(kind))
 
 internal fun fmt(error: Error): String =
     when (val kind = error.kind) {
-        ErrorKind.Empty -> "empty string, expected a semver version"
-        is ErrorKind.UnexpectedEnd -> "unexpected end of input while parsing ${fmt(kind.pos)}"
+        ErrorKind.Empty -> {
+            "empty string, expected a semver version"
+        }
+
+        is ErrorKind.UnexpectedEnd -> {
+            "unexpected end of input while parsing ${fmt(kind.pos)}"
+        }
+
         is ErrorKind.UnexpectedChar -> {
             "unexpected character ${fmt(QuotedChar(kind.ch))} while parsing ${fmt(kind.pos)}"
         }
+
         is ErrorKind.UnexpectedCharAfter -> {
             "unexpected character ${fmt(QuotedChar(kind.ch))} after ${fmt(kind.pos)}"
         }
+
         is ErrorKind.ExpectedCommaFound -> {
             "expected comma after ${fmt(kind.pos)}, found ${fmt(QuotedChar(kind.ch))}"
         }
-        is ErrorKind.LeadingZero -> "invalid leading zero in ${fmt(kind.pos)}"
-        is ErrorKind.Overflow -> "value of ${fmt(kind.pos)} exceeds u64::MAX"
-        is ErrorKind.EmptySegment -> "empty identifier segment in ${fmt(kind.pos)}"
-        is ErrorKind.IllegalCharacter -> "unexpected character in ${fmt(kind.pos)}"
+
+        is ErrorKind.LeadingZero -> {
+            "invalid leading zero in ${fmt(kind.pos)}"
+        }
+
+        is ErrorKind.Overflow -> {
+            "value of ${fmt(kind.pos)} exceeds u64::MAX"
+        }
+
+        is ErrorKind.EmptySegment -> {
+            "empty identifier segment in ${fmt(kind.pos)}"
+        }
+
+        is ErrorKind.IllegalCharacter -> {
+            "unexpected character in ${fmt(kind.pos)}"
+        }
+
         is ErrorKind.WildcardNotTheOnlyComparator -> {
             "wildcard req (${kind.ch}) must be the only comparator in the version req"
         }
-        ErrorKind.UnexpectedAfterWildcard -> "unexpected character after wildcard in version req"
-        ErrorKind.ExcessiveComparators -> "excessive number of version comparators"
+
+        ErrorKind.UnexpectedAfterWildcard -> {
+            "unexpected character after wildcard in version req"
+        }
+
+        ErrorKind.ExcessiveComparators -> {
+            "excessive number of version comparators"
+        }
     }
 
 private fun fmt(position: Position): String =
@@ -107,17 +134,33 @@ private class QuotedChar(
 private fun debugQuoteChar(ch: Char): String {
     val body =
         when (ch) {
-            '\t' -> "\\t"
-            '\n' -> "\\n"
-            '\r' -> "\\r"
-            '\\' -> "\\\\"
-            '\'' -> "\\'"
-            else ->
+            '\t' -> {
+                "\\t"
+            }
+
+            '\n' -> {
+                "\\n"
+            }
+
+            '\r' -> {
+                "\\r"
+            }
+
+            '\\' -> {
+                "\\\\"
+            }
+
+            '\'' -> {
+                "\\'"
+            }
+
+            else -> {
                 if (ch.code < 0x20 || ch.code == 0x7f) {
                     "\\u{${ch.code.toString(16)}}"
                 } else {
                     ch.toString()
                 }
+            }
         }
     return "'$body'"
 }
