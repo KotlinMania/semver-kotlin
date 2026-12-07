@@ -23,4 +23,26 @@ struct SemverExportTests {
         #expect(minor.cmpPrecedence(other: major) < 0)
         #expect(base.cmpPrecedence(other: base) == 0)
     }
+
+    @Test("Default requirement matches stable versions and displays a wildcard")
+    func wildcardRequirement() {
+        let requirement = VersionReq()
+        let version = Version.Companion.shared.new(major: 7, minor: 8, patch: 9)
+        #expect(requirement.comparators.isEmpty)
+        #expect(requirement.toString() == "*")
+        #expect(requirement.matches(version: version))
+    }
+
+    @Test("Clone produces independent equal values for Version and VersionReq")
+    func cloneParity() {
+        let version = Version.Companion.shared.new(major: 2, minor: 4, patch: 1)
+        let clonedVersion = version.clone()
+        #expect(version == clonedVersion)
+        #expect(clonedVersion.toString() == "2.4.1")
+
+        let requirement = VersionReq()
+        let clonedReq = requirement.clone()
+        #expect(requirement == clonedReq)
+        #expect(clonedReq.matches(version: clonedVersion))
+    }
 }
