@@ -13,7 +13,6 @@ import io.github.kotlinmania.rustlang.core.ptr.mutptr.add
 import io.github.kotlinmania.rustlang.core.ptr.mutptr.write
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.slice.asMutPtr
-import io.github.kotlinmania.rustlang.core.slice.splitAt
 import io.github.kotlinmania.rustlang.core.str.rustChars
 import io.github.kotlinmania.semver.BuildMetadata
 import io.github.kotlinmania.semver.Comparator
@@ -93,7 +92,7 @@ public fun fromStrVersion(text: String): Result<Version, Error> {
                 Pair(build, text10)
             }
         }
-    when (val matchVal2 = text11.rustChars().next()) {
+    when (val matchVal2 = text11.rustChars().firstOrNull()) {
         null -> {}
         else -> {
             val unexpected = matchVal2
@@ -131,7 +130,7 @@ public fun fromStrComparator(text: String): Result<Comparator, Error> {
     val text1 = text.trimStart(' ')
     val (comparator, pos, rest) = when (val tryResult = comparator(text1)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Comparator, Error>(tryResult.errValue()) }
     if (!rest.isEmpty()) {
-        val unexpected = rest.rustChars().next()!!
+        val unexpected = rest.rustChars().firstOrNull()!!
         return Result.Err<Comparator, Error>(Error.new(ErrorKind.UnexpectedCharAfter(pos, unexpected)))
     }
     return Result.Ok<Comparator, Error>(comparator)
@@ -179,7 +178,7 @@ internal fun numericIdentifier(input: String, pos: Position): Result<Pair<ULong,
     }
     return if (len > 0) {
         Result.Ok<Pair<ULong, String>, Error>(Pair(value, input.substring(len)))
-    } else when (val matchVal2 = input.substring(len).rustChars().next()) {
+    } else when (val matchVal2 = input.substring(len).rustChars().firstOrNull()) {
         null -> {
             Result.Err<Pair<ULong, String>, Error>(Error.new(ErrorKind.UnexpectedEnd(pos)))
         }
@@ -220,7 +219,7 @@ internal fun wildcard(input: String): Pair<Char, String>? =
 internal fun dot(input: String, pos: Position): Result<String, Error> =
     when (val matchVal1 = input.takeIf { it.startsWith('.') }?.substring(1)) {
         null -> {
-            when (val matchVal = input.rustChars().next()) {
+            when (val matchVal = input.rustChars().firstOrNull()) {
                 null -> {
                     Result.Err<String, Error>(Error.new(ErrorKind.UnexpectedEnd(pos)))
                 }
@@ -287,7 +286,7 @@ internal fun identifier(input: String, pos: Position): Result<Pair<String, Strin
                     segmentLen = 0
                     segmentHasNondigit = false
                 } else {
-                    return Result.Ok<Pair<String, String>, Error>(input.splitAt(accumulatedLen))
+                    return Result.Ok<Pair<String, String>, Error>(run { val s = input; val i = accumulatedLen; Pair(s.substring(0, i), s.substring(i)) })
                 }
             }
         }
@@ -438,7 +437,7 @@ internal fun versionReq(input: String, out: Vec<Comparator, Global>, depth: Int)
     val text2 =
         when (val matchVal2 = text.takeIf { it.startsWith(',') }?.substring(1)) {
             null -> {
-                val unexpected = text.rustChars().next()!!
+                val unexpected = text.rustChars().firstOrNull()!!
                 return Result.Err<Int, Error>(Error.new(ErrorKind.ExpectedCommaFound(pos, unexpected)))
             }
             else -> {

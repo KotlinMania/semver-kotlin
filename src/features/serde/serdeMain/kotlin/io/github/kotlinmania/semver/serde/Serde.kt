@@ -5,12 +5,12 @@ import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.semver.Comparator
 import io.github.kotlinmania.semver.Version
 import io.github.kotlinmania.semver.VersionReq
-import io.github.kotlinmania.serde.de.Deserialize
-import io.github.kotlinmania.serde.de.Deserializer
 import io.github.kotlinmania.serde.de.Error
-import io.github.kotlinmania.serde.de.Visitor
-import io.github.kotlinmania.serde.ser.Serialize
-import io.github.kotlinmania.serde.ser.Serializer
+import io.github.kotlinmania.serdecore.de.Deserialize
+import io.github.kotlinmania.serdecore.de.Deserializer
+import io.github.kotlinmania.serdecore.de.Visitor
+import io.github.kotlinmania.serdecore.ser.Serialize
+import io.github.kotlinmania.serdecore.ser.Serializer
 
 public typealias Value = Version
 
