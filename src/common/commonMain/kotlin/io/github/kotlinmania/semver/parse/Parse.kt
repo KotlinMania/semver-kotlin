@@ -52,7 +52,7 @@ public fun fromStrVersion(text: String): Result<Version, Error> {
     if (text.isEmpty()) {
         return Result.Err<Version, Error>(Error.new(ErrorKind.Empty))
     }
-    var pos = Position.Major
+    var pos: Position = Position.Major
     val (major, text1) = when (val tryResult = numericIdentifier(text, pos)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Version, Error>(tryResult.errValue()) }
     val text2 = when (val tryResult = dot(text1, pos)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Version, Error>(tryResult.errValue()) }
     pos = Position.Minor
@@ -64,7 +64,7 @@ public fun fromStrVersion(text: String): Result<Version, Error> {
         return Result.Ok<Version, Error>(Version.new(major, minor, patch))
     }
     val (pre1, text8) =
-        when (val matchVal = text5.takeIf { it.startsWith('-') }?.removePrefix('-')) {
+        when (val matchVal = text5.takeIf { it.startsWith('-') }?.substring(1)) {
             null -> {
                 Pair(Prerelease.EMPTY, text5)
             }
@@ -79,7 +79,7 @@ public fun fromStrVersion(text: String): Result<Version, Error> {
             }
         }
     val (build1, text11) =
-        when (val matchVal1 = text8.takeIf { it.startsWith('+') }?.removePrefix('+')) {
+        when (val matchVal1 = text8.takeIf { it.startsWith('+') }?.substring(1)) {
             null -> {
                 Pair(BuildMetadata.EMPTY, text8)
             }
@@ -191,11 +191,11 @@ internal fun numericIdentifier(input: String, pos: Position): Result<Pair<ULong,
 }
 
 internal fun wildcard(input: String): Pair<Char, String>? =
-    when (val matchVal2 = input.takeIf { it.startsWith('*') }?.removePrefix('*')) {
+    when (val matchVal2 = input.takeIf { it.startsWith('*') }?.substring(1)) {
         null -> {
-            when (val matchVal1 = input.takeIf { it.startsWith('x') }?.removePrefix('x')) {
+            when (val matchVal1 = input.takeIf { it.startsWith('x') }?.substring(1)) {
                 null -> {
-                    when (val matchVal = input.takeIf { it.startsWith('X') }?.removePrefix('X')) {
+                    when (val matchVal = input.takeIf { it.startsWith('X') }?.substring(1)) {
                         null -> {
                             null
                         }
@@ -218,7 +218,7 @@ internal fun wildcard(input: String): Pair<Char, String>? =
     }
 
 internal fun dot(input: String, pos: Position): Result<String, Error> =
-    when (val matchVal1 = input.takeIf { it.startsWith('.') }?.removePrefix('.')) {
+    when (val matchVal1 = input.takeIf { it.startsWith('.') }?.substring(1)) {
         null -> {
             when (val matchVal = input.rustChars().next()) {
                 null -> {
@@ -323,11 +323,11 @@ internal fun comparator(input: String): Result<Triple<Comparator, Position, Stri
     var (op, text) = op(input)
     val defaultOp = input.length == text.length
     val text1 = text.trimStart(' ')
-    var pos = Position.Major
+    var pos: Position = Position.Major
     val (major, text2) = when (val tryResult = numericIdentifier(text1, pos)) { is Result.Ok -> tryResult.okValue(); is Result.Err -> return Result.Err<Triple<Comparator, Position, String>, Error>(tryResult.errValue()) }
     var hasWildcard = false
     val (minor1, text6) =
-        when (val matchVal = text2.takeIf { it.startsWith('.') }?.removePrefix('.')) {
+        when (val matchVal = text2.takeIf { it.startsWith('.') }?.substring(1)) {
             null -> {
                 Pair(null, text2)
             }
@@ -351,7 +351,7 @@ internal fun comparator(input: String): Result<Triple<Comparator, Position, Stri
             }
         }
     val (patch1, text10) =
-        when (val matchVal2 = text6.takeIf { it.startsWith('.') }?.removePrefix('.')) {
+        when (val matchVal2 = text6.takeIf { it.startsWith('.') }?.substring(1)) {
             null -> {
                 Pair(null, text6)
             }
@@ -411,10 +411,10 @@ internal fun versionReq(input: String, out: Vec<Comparator, Global>, depth: Int)
     val (comparator, pos, text) =
         run {
             val matchVal = comparator(input)
-            when (matchVal) { is Result.Ok<*, *> -> {
+            when (matchVal) { is Result.Ok -> {
                 val success = matchVal.okValue()
                 success
-            }; is Result.Err<*, *> -> {
+            }; is Result.Err -> {
                 var error = matchVal.errValue()
                 when (val matchVal1 = wildcard(input)) {
                     null -> {}
@@ -436,7 +436,7 @@ internal fun versionReq(input: String, out: Vec<Comparator, Global>, depth: Int)
         return Result.Ok<Int, Error>(depth + 1)
     }
     val text2 =
-        when (val matchVal2 = text.takeIf { it.startsWith(',') }?.removePrefix(',')) {
+        when (val matchVal2 = text.takeIf { it.startsWith(',') }?.substring(1)) {
             null -> {
                 val unexpected = text.rustChars().next()!!
                 return Result.Err<Int, Error>(Error.new(ErrorKind.ExpectedCommaFound(pos, unexpected)))

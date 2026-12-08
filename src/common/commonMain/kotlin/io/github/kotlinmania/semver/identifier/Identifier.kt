@@ -3,6 +3,10 @@
 
 package io.github.kotlinmania.semver.identifier
 
+import io.github.kotlinmania.rustlang.alloc.alloc.alloc
+import io.github.kotlinmania.rustlang.alloc.alloc.dealloc
+import io.github.kotlinmania.rustlang.alloc.alloc.handleAllocError
+import io.github.kotlinmania.rustlang.core.alloc.layout.Layout
 import io.github.kotlinmania.rustlang.core.mem.AddressableArrayLocal
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveArrayLayouts
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
@@ -15,6 +19,7 @@ import io.github.kotlinmania.rustlang.core.mem.transmuteWithLayouts
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroU64
 import io.github.kotlinmania.rustlang.core.num.nonzero.NonZeroUsize
 import io.github.kotlinmania.rustlang.core.num.rotateRight
+import io.github.kotlinmania.rustlang.core.num.wrappingAdd
 import io.github.kotlinmania.rustlang.core.num.wrappingSub
 import io.github.kotlinmania.rustlang.core.ptr.ConstPtr
 import io.github.kotlinmania.rustlang.core.ptr.MutPtr
@@ -32,10 +37,6 @@ import io.github.kotlinmania.rustlang.core.ptr.read
 import io.github.kotlinmania.rustlang.core.ptr.write
 import io.github.kotlinmania.rustlang.core.slice.asPtr
 import io.github.kotlinmania.rustlang.core.str.fromUtf8Unchecked
-import io.github.kotlinmania.semver.alloc.alloc.Layout
-import io.github.kotlinmania.semver.alloc.alloc.alloc
-import io.github.kotlinmania.semver.alloc.alloc.dealloc
-import io.github.kotlinmania.semver.alloc.alloc.handleAllocError
 
 public val PTR_BYTES: Int = sizeOf<NonNull>(typeLayoutT = UnresolvedTypeLayout<NonNull>())
 

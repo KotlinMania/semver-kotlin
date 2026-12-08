@@ -40,9 +40,6 @@ semver-commonMainApi = [
 semver-commonTest = [
   "serde-test",
 ]
-rust-lang-commonMain = [
-  "rust-lang-kotlin",
-]
 semver-kotlin-serde-featureMain = [
   "rust-lang-kotlin",
   "serde",

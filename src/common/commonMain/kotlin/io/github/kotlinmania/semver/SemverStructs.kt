@@ -10,7 +10,6 @@ import io.github.kotlinmania.semver.eval.matchesComparator
 import io.github.kotlinmania.semver.eval.matchesReq
 import io.github.kotlinmania.semver.identifier.Identifier
 import io.github.kotlinmania.semver.parse.Error
-import io.github.kotlinmania.semver.parse.fromStr
 
 /**
  * **SemVer version** as defined by <https://semver.org>.
