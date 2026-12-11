@@ -2,24 +2,17 @@
 === Complete Source Symbol Inventory ===
 Types, API declarations, functions, properties/constants, enum variants and aliases.
 Name/owner presence is distinct from parameter/body/overload parity reported above. Parser warnings remain review requirements.
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:5
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:34
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:49
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:80
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:86
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:92
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:109
-MISSING_SYMBOL function fmt at tmp/semver/src/display.rs:115
-PRESENT function pad at tmp/semver/src/display.rs:120 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:92
-PRESENT function digits at tmp/semver/src/display.rs:157 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:115
-EXTRA_TARGET_SYMBOL function displayVersion at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:4
-EXTRA_TARGET_SYMBOL function displayVersionReq at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:36
-EXTRA_TARGET_SYMBOL function displayComparator at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:52
-EXTRA_TARGET_SYMBOL function displayPrerelease at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:88
-EXTRA_TARGET_SYMBOL function displayBuildMetadata at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:90
-EXTRA_TARGET_SYMBOL function boolLen at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:122
-EXTRA_TARGET_SYMBOL function writeStr at src/commonMain/kotlin/io/github/kotlinmania/semver/Display.kt:124
-PRESENT type ErrorKind at tmp/semver/src/error.rs:4 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:4
+PRESENT function fmt at tmp/semver/src/display.rs:5 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:34 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:49 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:80 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:86 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:92 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:109 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function fmt at tmp/semver/src/display.rs:115 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:94
+PRESENT function pad at tmp/semver/src/display.rs:120 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:96
+PRESENT function digits at tmp/semver/src/display.rs:157 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/display/Display.kt:129
+PRESENT type ErrorKind at tmp/semver/src/error.rs:4 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:8
 MISSING_SYMBOL enum_variant ErrorKind::Empty at tmp/semver/src/error.rs:5
 MISSING_SYMBOL enum_variant ErrorKind::UnexpectedEnd at tmp/semver/src/error.rs:6
 MISSING_SYMBOL enum_variant ErrorKind::UnexpectedChar at tmp/semver/src/error.rs:7
@@ -32,57 +25,72 @@ MISSING_SYMBOL enum_variant ErrorKind::IllegalCharacter at tmp/semver/src/error.
 MISSING_SYMBOL enum_variant ErrorKind::WildcardNotTheOnlyComparator at tmp/semver/src/error.rs:14
 MISSING_SYMBOL enum_variant ErrorKind::UnexpectedAfterWildcard at tmp/semver/src/error.rs:15
 MISSING_SYMBOL enum_variant ErrorKind::ExcessiveComparators at tmp/semver/src/error.rs:16
-PRESENT type Position at tmp/semver/src/error.rs:20 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:51
-PRESENT enum_variant Position::Major at tmp/semver/src/error.rs:21 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:52
-PRESENT enum_variant Position::Minor at tmp/semver/src/error.rs:22 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:53
-PRESENT enum_variant Position::Patch at tmp/semver/src/error.rs:23 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:54
-PRESENT enum_variant Position::Pre at tmp/semver/src/error.rs:24 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:55
-PRESENT enum_variant Position::Build at tmp/semver/src/error.rs:25 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:56
-PRESENT function fmt at tmp/semver/src/error.rs:33 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:94
-PRESENT function fmt at tmp/semver/src/error.rs:93 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:94
-PRESENT function fmt at tmp/semver/src/error.rs:105 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:94
-PRESENT type QuotedChar at tmp/semver/src/error.rs:113 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:96
-PRESENT function fmt at tmp/semver/src/error.rs:116 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:94
-EXTRA_TARGET_SYMBOL type ErrorKind::Empty at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:5
-EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedEnd at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:7
-EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedEnd::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:8
-EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedChar at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:11
-EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedChar::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:12
-EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedChar::ch at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:13
-EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedCharAfter at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:16
-EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedCharAfter::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:17
-EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedCharAfter::ch at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:18
-EXTRA_TARGET_SYMBOL type ErrorKind::ExpectedCommaFound at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:21
-EXTRA_TARGET_SYMBOL property ErrorKind::ExpectedCommaFound::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:22
-EXTRA_TARGET_SYMBOL property ErrorKind::ExpectedCommaFound::ch at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:23
-EXTRA_TARGET_SYMBOL type ErrorKind::LeadingZero at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:26
-EXTRA_TARGET_SYMBOL property ErrorKind::LeadingZero::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:27
-EXTRA_TARGET_SYMBOL type ErrorKind::Overflow at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:30
-EXTRA_TARGET_SYMBOL property ErrorKind::Overflow::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:31
-EXTRA_TARGET_SYMBOL type ErrorKind::EmptySegment at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:34
-EXTRA_TARGET_SYMBOL property ErrorKind::EmptySegment::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:35
-EXTRA_TARGET_SYMBOL type ErrorKind::IllegalCharacter at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:38
-EXTRA_TARGET_SYMBOL property ErrorKind::IllegalCharacter::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:39
-EXTRA_TARGET_SYMBOL type ErrorKind::WildcardNotTheOnlyComparator at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:42
-EXTRA_TARGET_SYMBOL property ErrorKind::WildcardNotTheOnlyComparator::ch at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:43
-EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedAfterWildcard at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:46
-EXTRA_TARGET_SYMBOL type ErrorKind::ExcessiveComparators at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:48
-EXTRA_TARGET_SYMBOL function errorDisplay at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:59
-EXTRA_TARGET_SYMBOL property QuotedChar::ch at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:97
-EXTRA_TARGET_SYMBOL function QuotedChar::toString at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:99
-EXTRA_TARGET_SYMBOL function debugQuoteChar at src/commonMain/kotlin/io/github/kotlinmania/semver/Error.kt:107
-PRESENT function matches_req at tmp/semver/src/eval.rs:3 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:4
-PRESENT function matches_comparator at tmp/semver/src/eval.rs:26 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:24
-PRESENT function matches_impl at tmp/semver/src/eval.rs:30 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:27
-PRESENT function matches_exact at tmp/semver/src/eval.rs:42 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:38
-PRESENT function matches_greater at tmp/semver/src/eval.rs:62 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:58
-PRESENT function matches_less at tmp/semver/src/eval.rs:88 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:76
-PRESENT function matches_tilde at tmp/semver/src/eval.rs:114 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:94
-PRESENT function matches_caret at tmp/semver/src/eval.rs:134 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:114
-PRESENT function pre_is_compatible at tmp/semver/src/eval.rs:174 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Eval.kt:149
-MISSING_SYMBOL property PTR_BYTES at tmp/semver/src/identifier.rs:76
-MISSING_SYMBOL property TAIL_BYTES at tmp/semver/src/identifier.rs:81
-PRESENT type Identifier at tmp/semver/src/identifier.rs:84 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:13
+PRESENT type Position at tmp/semver/src/error.rs:20 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:23
+MISSING_SYMBOL enum_variant Position::Major at tmp/semver/src/error.rs:21
+MISSING_SYMBOL enum_variant Position::Minor at tmp/semver/src/error.rs:22
+MISSING_SYMBOL enum_variant Position::Patch at tmp/semver/src/error.rs:23
+MISSING_SYMBOL enum_variant Position::Pre at tmp/semver/src/error.rs:24
+MISSING_SYMBOL enum_variant Position::Build at tmp/semver/src/error.rs:25
+PRESENT function fmt at tmp/semver/src/error.rs:33 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:70
+PRESENT function fmt at tmp/semver/src/error.rs:93 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:70
+PRESENT function fmt at tmp/semver/src/error.rs:105 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:70
+PRESENT type QuotedChar at tmp/semver/src/error.rs:113 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:117
+PRESENT function fmt at tmp/semver/src/error.rs:116 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:70
+EXTRA_TARGET_SYMBOL type ErrorKind::Empty at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:9
+EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedEnd at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:10
+EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedEnd::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:10
+EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedChar at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:11
+EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedChar::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:11
+EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedChar::field1 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:11
+EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedCharAfter at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:12
+EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedCharAfter::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:12
+EXTRA_TARGET_SYMBOL property ErrorKind::UnexpectedCharAfter::field1 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:12
+EXTRA_TARGET_SYMBOL type ErrorKind::ExpectedCommaFound at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:13
+EXTRA_TARGET_SYMBOL property ErrorKind::ExpectedCommaFound::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:13
+EXTRA_TARGET_SYMBOL property ErrorKind::ExpectedCommaFound::field1 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:13
+EXTRA_TARGET_SYMBOL type ErrorKind::LeadingZero at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:14
+EXTRA_TARGET_SYMBOL property ErrorKind::LeadingZero::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:14
+EXTRA_TARGET_SYMBOL type ErrorKind::Overflow at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:15
+EXTRA_TARGET_SYMBOL property ErrorKind::Overflow::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:15
+EXTRA_TARGET_SYMBOL type ErrorKind::EmptySegment at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:16
+EXTRA_TARGET_SYMBOL property ErrorKind::EmptySegment::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:16
+EXTRA_TARGET_SYMBOL type ErrorKind::IllegalCharacter at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:17
+EXTRA_TARGET_SYMBOL property ErrorKind::IllegalCharacter::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:17
+EXTRA_TARGET_SYMBOL type ErrorKind::WildcardNotTheOnlyComparator at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:18
+EXTRA_TARGET_SYMBOL property ErrorKind::WildcardNotTheOnlyComparator::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:18
+EXTRA_TARGET_SYMBOL type ErrorKind::UnexpectedAfterWildcard at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:19
+EXTRA_TARGET_SYMBOL type ErrorKind::ExcessiveComparators at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:20
+EXTRA_TARGET_SYMBOL type Position::Major at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:24
+EXTRA_TARGET_SYMBOL type Position::Minor at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:25
+EXTRA_TARGET_SYMBOL type Position::Patch at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:26
+EXTRA_TARGET_SYMBOL type Position::Pre at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:27
+EXTRA_TARGET_SYMBOL type Position::Build at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:28
+EXTRA_TARGET_SYMBOL function Position::rustEquals at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:30
+EXTRA_TARGET_SYMBOL function Position::kmDiscriminant at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:32
+EXTRA_TARGET_SYMBOL function Position::toByte at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:41
+EXTRA_TARGET_SYMBOL function Position::toUByte at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:43
+EXTRA_TARGET_SYMBOL function Position::toShort at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:45
+EXTRA_TARGET_SYMBOL function Position::toUShort at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:47
+EXTRA_TARGET_SYMBOL function Position::toInt at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:49
+EXTRA_TARGET_SYMBOL function Position::toUInt at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:51
+EXTRA_TARGET_SYMBOL function Position::toLong at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:53
+EXTRA_TARGET_SYMBOL function Position::toULong at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:55
+EXTRA_TARGET_SYMBOL function Position::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:57
+EXTRA_TARGET_SYMBOL property QuotedChar::value at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:118
+EXTRA_TARGET_SYMBOL property QuotedChar::field0 at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:120
+EXTRA_TARGET_SYMBOL function QuotedChar::fmt at src/common/commonMain/kotlin/io/github/kotlinmania/semver/error/Error.kt:126
+PRESENT function matches_req at tmp/semver/src/eval.rs:3 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:11
+PRESENT function matches_comparator at tmp/semver/src/eval.rs:26 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:31
+PRESENT function matches_impl at tmp/semver/src/eval.rs:30 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:33
+PRESENT function matches_exact at tmp/semver/src/eval.rs:42 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:44
+PRESENT function matches_greater at tmp/semver/src/eval.rs:62 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:69
+PRESENT function matches_less at tmp/semver/src/eval.rs:88 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:94
+PRESENT function matches_tilde at tmp/semver/src/eval.rs:114 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:119
+PRESENT function matches_caret at tmp/semver/src/eval.rs:134 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:144
+PRESENT function pre_is_compatible at tmp/semver/src/eval.rs:174 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/eval/Eval.kt:188
+PRESENT property PTR_BYTES at tmp/semver/src/identifier.rs:76 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:41
+PRESENT property TAIL_BYTES at tmp/semver/src/identifier.rs:81 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:46
+PRESENT type Identifier at tmp/semver/src/identifier.rs:84 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:48
 MISSING_SYMBOL function empty at tmp/semver/src/identifier.rs:90
 MISSING_SYMBOL function new_unchecked at tmp/semver/src/identifier.rs:104
 MISSING_SYMBOL function is_empty at tmp/semver/src/identifier.rs:167
@@ -93,43 +101,41 @@ MISSING_SYMBOL function ptr_eq at tmp/semver/src/identifier.rs:200
 MISSING_SYMBOL function clone at tmp/semver/src/identifier.rs:206
 MISSING_SYMBOL function drop at tmp/semver/src/identifier.rs:241
 MISSING_SYMBOL function eq at tmp/semver/src/identifier.rs:261
-MISSING_SYMBOL function ptr_to_repr at tmp/semver/src/identifier.rs:281
-MISSING_SYMBOL function repr_to_ptr at tmp/semver/src/identifier.rs:298
-MISSING_SYMBOL function repr_to_ptr_mut at tmp/semver/src/identifier.rs:308
-MISSING_SYMBOL function inline_len at tmp/semver/src/identifier.rs:317
-MISSING_SYMBOL function inline_as_str at tmp/semver/src/identifier.rs:337
-MISSING_SYMBOL function decode_len at tmp/semver/src/identifier.rs:356
-MISSING_SYMBOL function ptr_as_str at tmp/semver/src/identifier.rs:397
-MISSING_SYMBOL function bytes_for_varint at tmp/semver/src/identifier.rs:408
-EXTRA_TARGET_SYMBOL property Identifier::value at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:14
-EXTRA_TARGET_SYMBOL function Identifier::Companion::empty at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:17
-EXTRA_TARGET_SYMBOL function Identifier::Companion::newUnchecked at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:20
-EXTRA_TARGET_SYMBOL property Identifier::Companion::EMPTY at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:27
-EXTRA_TARGET_SYMBOL function Identifier::isEmpty at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:30
-EXTRA_TARGET_SYMBOL function Identifier::asStr at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:32
-EXTRA_TARGET_SYMBOL function Identifier::ptrEq at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:34
-EXTRA_TARGET_SYMBOL function Identifier::clone at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:36
-EXTRA_TARGET_SYMBOL function Identifier::eq at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:38
-EXTRA_TARGET_SYMBOL function Identifier::equals at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:40
-EXTRA_TARGET_SYMBOL function Identifier::hashCode at src/commonMain/kotlin/io/github/kotlinmania/semver/Identifier.kt:43
+PRESENT function ptr_to_repr at tmp/semver/src/identifier.rs:281 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:234
+PRESENT function repr_to_ptr at tmp/semver/src/identifier.rs:298 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:249
+PRESENT function repr_to_ptr_mut at tmp/semver/src/identifier.rs:308 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:258
+PRESENT function inline_len at tmp/semver/src/identifier.rs:317 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:265
+PRESENT function inline_as_str at tmp/semver/src/identifier.rs:337 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:279
+PRESENT function decode_len at tmp/semver/src/identifier.rs:356 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:298
+PRESENT function ptr_as_str at tmp/semver/src/identifier.rs:397 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:337
+PRESENT function bytes_for_varint at tmp/semver/src/identifier.rs:408 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:348
+EXTRA_TARGET_SYMBOL property Identifier::tail at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:50
+EXTRA_TARGET_SYMBOL property Identifier::head at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:52
+EXTRA_TARGET_SYMBOL function Identifier::close at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:55
+EXTRA_TARGET_SYMBOL function Identifier::isEmpty at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:59
+EXTRA_TARGET_SYMBOL function Identifier::isInline at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:70
+EXTRA_TARGET_SYMBOL function Identifier::isEmptyOrInline at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:75
+EXTRA_TARGET_SYMBOL function Identifier::asStr at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:80
+EXTRA_TARGET_SYMBOL function Identifier::ptrEq at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:91
+EXTRA_TARGET_SYMBOL function Identifier::clone at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:93
+EXTRA_TARGET_SYMBOL function Identifier::drop at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:119
+EXTRA_TARGET_SYMBOL function Identifier::eq at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:137
+EXTRA_TARGET_SYMBOL function Identifier::Companion::invoke at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:149
+EXTRA_TARGET_SYMBOL function Identifier::Companion::empty at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:157
+EXTRA_TARGET_SYMBOL function Identifier::Companion::newUnchecked at src/common/commonMain/kotlin/io/github/kotlinmania/semver/identifier/Identifier.kt:167
 MISSING_SYMBOL function default at tmp/semver/src/impls.rs:10
-MISSING_SYMBOL function hash at tmp/semver/src/impls.rs:18
+PRESENT function hash at tmp/semver/src/impls.rs:18 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:23
 MISSING_SYMBOL type_alias Target at tmp/semver/src/impls.rs:24
-MISSING_SYMBOL function deref at tmp/semver/src/impls.rs:26
+PRESENT function deref at tmp/semver/src/impls.rs:26 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:29
 MISSING_SYMBOL type_alias Target at tmp/semver/src/impls.rs:32
-MISSING_SYMBOL function deref at tmp/semver/src/impls.rs:34
-MISSING_SYMBOL function partial_cmp at tmp/semver/src/impls.rs:40
-MISSING_SYMBOL function partial_cmp at tmp/semver/src/impls.rs:46
-PRESENT function cmp at tmp/semver/src/impls.rs:52 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:51
-PRESENT function cmp at tmp/semver/src/impls.rs:110 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:51
+PRESENT function deref at tmp/semver/src/impls.rs:34 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:29
+PRESENT function partial_cmp at tmp/semver/src/impls.rs:40 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:33
+PRESENT function partial_cmp at tmp/semver/src/impls.rs:46 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:33
+PRESENT function cmp at tmp/semver/src/impls.rs:52 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:93
+PRESENT function cmp at tmp/semver/src/impls.rs:110 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:93
 MISSING_SYMBOL function from_iter at tmp/semver/src/impls.rs:156
-EXTRA_TARGET_SYMBOL function compareVersion at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:4
-EXTRA_TARGET_SYMBOL function compareVersionPrecedence at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:9
-EXTRA_TARGET_SYMBOL function comparePrerelease at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:13
-EXTRA_TARGET_SYMBOL function compareBuildMetadata at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:49
-EXTRA_TARGET_SYMBOL function toVersionReq at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:84
-EXTRA_TARGET_SYMBOL function allAsciiDigits at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:86
-EXTRA_TARGET_SYMBOL function thenCompare at src/commonMain/kotlin/io/github/kotlinmania/semver/Impls.kt:88
+EXTRA_TARGET_SYMBOL function defaultIdentifier at src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:21
+EXTRA_TARGET_SYMBOL function fromIteratorFromIterVersionReq at src/common/commonMain/kotlin/io/github/kotlinmania/semver/impls/Impls.kt:135
 MISSING_FILE lib.rs
 MISSING_SYMBOL type Version at tmp/semver/src/lib.rs:159
 MISSING_SYMBOL type VersionReq at tmp/semver/src/lib.rs:185
@@ -162,76 +168,40 @@ MISSING_SYMBOL property EMPTY at tmp/semver/src/lib.rs:555
 MISSING_SYMBOL function new at tmp/semver/src/lib.rs:559
 MISSING_SYMBOL function as_str at tmp/semver/src/lib.rs:563
 MISSING_SYMBOL function is_empty at tmp/semver/src/lib.rs:567
-PRESENT type Error at tmp/semver/src/parse.rs:21 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:16
-PRESENT type_alias Err at tmp/semver/src/parse.rs:26 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:51
-PRESENT function from_str at tmp/semver/src/parse.rs:28 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:145
-PRESENT type_alias Err at tmp/semver/src/parse.rs:85 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:51
-PRESENT function from_str at tmp/semver/src/parse.rs:87 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:145
-PRESENT type_alias Err at tmp/semver/src/parse.rs:109 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:51
-PRESENT function from_str at tmp/semver/src/parse.rs:111 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:145
-PRESENT type_alias Err at tmp/semver/src/parse.rs:123 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:51
-PRESENT function from_str at tmp/semver/src/parse.rs:125 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:145
-PRESENT type_alias Err at tmp/semver/src/parse.rs:135 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:51
-PRESENT function from_str at tmp/semver/src/parse.rs:137 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:145
+PRESENT type Error at tmp/semver/src/parse.rs:21 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:42
+MISSING_SYMBOL type_alias Err at tmp/semver/src/parse.rs:26
+MISSING_SYMBOL function from_str at tmp/semver/src/parse.rs:28
+MISSING_SYMBOL type_alias Err at tmp/semver/src/parse.rs:85
+MISSING_SYMBOL function from_str at tmp/semver/src/parse.rs:87
+MISSING_SYMBOL type_alias Err at tmp/semver/src/parse.rs:109
+MISSING_SYMBOL function from_str at tmp/semver/src/parse.rs:111
+MISSING_SYMBOL type_alias Err at tmp/semver/src/parse.rs:123
+MISSING_SYMBOL function from_str at tmp/semver/src/parse.rs:125
+MISSING_SYMBOL type_alias Err at tmp/semver/src/parse.rs:135
+MISSING_SYMBOL function from_str at tmp/semver/src/parse.rs:137
 MISSING_SYMBOL function new at tmp/semver/src/parse.rs:147
-MISSING_SYMBOL property DEFAULT at tmp/semver/src/parse.rs:153
-PRESENT function numeric_identifier at tmp/semver/src/parse.rs:156 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:174
-PRESENT function wildcard at tmp/semver/src/parse.rs:186 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:206
-PRESENT function dot at tmp/semver/src/parse.rs:198 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:214
-PRESENT function prerelease_identifier at tmp/semver/src/parse.rs:208 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:226
-PRESENT function build_identifier at tmp/semver/src/parse.rs:214 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:232
-PRESENT function identifier at tmp/semver/src/parse.rs:220 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:238
-PRESENT function op at tmp/semver/src/parse.rs:262 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:283
-PRESENT function comparator at tmp/semver/src/parse.rs:287 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:295
-PRESENT function version_req at tmp/semver/src/parse.rs:366 -> src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:380
-EXTRA_TARGET_SYMBOL property Error::kind at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:17
-EXTRA_TARGET_SYMBOL property Error::message at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:19
-EXTRA_TARGET_SYMBOL function Error::toString at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:22
-EXTRA_TARGET_SYMBOL function Error::Companion::new at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:25
-EXTRA_TARGET_SYMBOL function parseVersion at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:29
-EXTRA_TARGET_SYMBOL function parseVersionReq at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:32
-EXTRA_TARGET_SYMBOL function parseComparator at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:35
-EXTRA_TARGET_SYMBOL function parsePrerelease at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:38
-EXTRA_TARGET_SYMBOL function parseBuildMetadata at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:41
-EXTRA_TARGET_SYMBOL function runSemverParse at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:44
-EXTRA_TARGET_SYMBOL type NumericResult at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:153
-EXTRA_TARGET_SYMBOL property NumericResult::value at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:154
-EXTRA_TARGET_SYMBOL property NumericResult::rest at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:155
-EXTRA_TARGET_SYMBOL type TextResult at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:158
-EXTRA_TARGET_SYMBOL property TextResult::value at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:159
-EXTRA_TARGET_SYMBOL property TextResult::rest at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:160
-EXTRA_TARGET_SYMBOL type WildcardResult at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:163
-EXTRA_TARGET_SYMBOL property WildcardResult::ch at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:164
-EXTRA_TARGET_SYMBOL property WildcardResult::rest at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:165
-EXTRA_TARGET_SYMBOL type ComparatorResult at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:168
-EXTRA_TARGET_SYMBOL property ComparatorResult::comparator at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:169
-EXTRA_TARGET_SYMBOL property ComparatorResult::pos at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:170
-EXTRA_TARGET_SYMBOL property ComparatorResult::rest at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:171
-EXTRA_TARGET_SYMBOL function trimStartSpace at src/commonMain/kotlin/io/github/kotlinmania/semver/Parse.kt:417
+PRESENT property DEFAULT at tmp/semver/src/parse.rs:153 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:155
+PRESENT function numeric_identifier at tmp/semver/src/parse.rs:156 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:157
+PRESENT function wildcard at tmp/semver/src/parse.rs:186 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:192
+PRESENT function dot at tmp/semver/src/parse.rs:198 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:219
+PRESENT function prerelease_identifier at tmp/semver/src/parse.rs:208 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:238
+PRESENT function build_identifier at tmp/semver/src/parse.rs:214 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:244
+PRESENT function identifier at tmp/semver/src/parse.rs:220 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:250
+PRESENT function op at tmp/semver/src/parse.rs:262 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:296
+PRESENT function comparator at tmp/semver/src/parse.rs:287 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:321
+PRESENT function version_req at tmp/semver/src/parse.rs:366 -> src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:408
+EXTRA_TARGET_SYMBOL property Error::kind at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:43
+EXTRA_TARGET_SYMBOL function Error::Companion::new at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:46
+EXTRA_TARGET_SYMBOL function fromStrVersion at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:50
+EXTRA_TARGET_SYMBOL function fromStrVersionReq at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:105
+EXTRA_TARGET_SYMBOL function fromStrComparator at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:129
+EXTRA_TARGET_SYMBOL function fromStrPrerelease at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:139
+EXTRA_TARGET_SYMBOL function fromStrBuildMetadata at src/common/commonMain/kotlin/io/github/kotlinmania/semver/parse/Parse.kt:147
+MISSING_FILE serde.rs
 MISSING_SYMBOL function serialize at tmp/semver/src/serde.rs:7
 MISSING_SYMBOL function serialize at tmp/semver/src/serde.rs:16
 MISSING_SYMBOL function serialize at tmp/semver/src/serde.rs:25
 MISSING_SYMBOL function deserialize at tmp/semver/src/serde.rs:34
 MISSING_SYMBOL function deserialize at tmp/semver/src/serde.rs:60
 MISSING_SYMBOL function deserialize at tmp/semver/src/serde.rs:86
-EXTRA_TARGET_SYMBOL function serializeVersion at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:10
-EXTRA_TARGET_SYMBOL function serializeVersionReq at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:13
-EXTRA_TARGET_SYMBOL function serializeComparator at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:16
-EXTRA_TARGET_SYMBOL type VersionVisitor at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:19
-EXTRA_TARGET_SYMBOL function VersionVisitor::expecting at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:20
-EXTRA_TARGET_SYMBOL function VersionVisitor::visitStr at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:22
-EXTRA_TARGET_SYMBOL function deserializeVersion at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:29
-EXTRA_TARGET_SYMBOL type VersionReqVisitor at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:32
-EXTRA_TARGET_SYMBOL function VersionReqVisitor::expecting at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:33
-EXTRA_TARGET_SYMBOL function VersionReqVisitor::visitStr at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:35
-EXTRA_TARGET_SYMBOL function deserializeVersionReq at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:42
-EXTRA_TARGET_SYMBOL type ComparatorVisitor at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:45
-EXTRA_TARGET_SYMBOL function ComparatorVisitor::expecting at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:46
-EXTRA_TARGET_SYMBOL function ComparatorVisitor::visitStr at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:48
-EXTRA_TARGET_SYMBOL function deserializeComparator at src/commonMain/kotlin/io/github/kotlinmania/semver/Serde.kt:55
-EXTRA_TARGET_SYMBOL type SerdeTest at src/commonTest/kotlin/io/github/kotlinmania/semver/SerdeTest.kt:9
-EXTRA_TARGET_SYMBOL function SerdeTest::testVersionSerde at src/commonTest/kotlin/io/github/kotlinmania/semver/SerdeTest.kt:10
-EXTRA_TARGET_SYMBOL function SerdeTest::testVersionReqSerde at src/commonTest/kotlin/io/github/kotlinmania/semver/SerdeTest.kt:27
-EXTRA_TARGET_SYMBOL function SerdeTest::testComparatorSerde at src/commonTest/kotlin/io/github/kotlinmania/semver/SerdeTest.kt:37
-EXTRA_TARGET_SYMBOL function SerdeTest::testVersionDeError at src/commonTest/kotlin/io/github/kotlinmania/semver/SerdeTest.kt:47
-Inventory totals: present=46, declaration_only=0, missing=88
+Inventory totals: present=55, declaration_only=0, missing=79
